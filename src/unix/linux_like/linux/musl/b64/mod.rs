@@ -4,7 +4,7 @@ pub type regoff_t = c_long;
 
 s! {
     // MIPS implementation is special, see the subfolder.
-    #[cfg(not(target_arch = "mips64"))]
+    #[cfg(not(any(target_arch = "mips64", target_abi = "firebox")))]
     pub struct stack_t {
         pub ss_sp: *mut c_void,
         pub ss_flags: c_int,
@@ -79,7 +79,10 @@ cfg_if! {
     } else if #[cfg(any(target_arch = "loongarch64"))] {
         mod loongarch64;
         pub use self::loongarch64::*;
-    } else if #[cfg(any(target_arch = "wasm32"))] {
+    } else if #[cfg(all(target_arch = "wasm64", target_abi = "firebox"))] {
+        mod wasm64;
+        pub use self::wasm64::*;
+    } else if #[cfg(target_arch = "wasm32")] {
         mod wasm32;
         pub use self::wasm32::*;
     } else {

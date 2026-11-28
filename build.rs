@@ -49,6 +49,7 @@ const CHECK_CFG_EXTRA: &[(&str, &[&str])] = &[
         "target_env",
         &["illumos", "wasi", "aix", "ohos", "nto71_iosock", "nto80"],
     ),
+    ("target_abi", &["firebox"]),
     (
         "target_arch",
         &["loongarch64", "mips32r6", "mips64r6", "csky"],
@@ -69,6 +70,7 @@ fn main() {
     let target_os = env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
     let target_ptr_width = env::var("CARGO_CFG_TARGET_POINTER_WIDTH").unwrap_or_default();
     let target_arch = env::var("CARGO_CFG_TARGET_ARCH").unwrap_or_default();
+    let firebox = env::var("CARGO_CFG_TARGET_ABI").as_deref() == Ok("firebox");
 
     // The ABI of libc used by std is backward compatible with FreeBSD 12.
     // The ABI of libc from crates.io is backward compatible with FreeBSD 12.
@@ -116,7 +118,7 @@ fn main() {
     let musl = target_env == "musl" || target_env == "ohos";
 
     // loongarch64, hexagon, and ohos only exist with recent musl
-    if target_arch == "loongarch64" || target_arch == "hexagon" || target_env == "ohos" {
+    if target_arch == "loongarch64" || target_arch == "hexagon" || target_env == "ohos" || firebox {
         musl_v1_2_3 = true;
     }
 
@@ -126,7 +128,8 @@ fn main() {
             set_cfg("musl32_time64");
             set_cfg("linux_time_bits64");
         }
-        if MUSL_REDIR_TIME64_ARCHES.contains(&target_arch.as_str()) {
+        // Firebox's provider exports the time64 ABI under the plain symbol names.
+        if !firebox && MUSL_REDIR_TIME64_ARCHES.contains(&target_arch.as_str()) {
             set_cfg("musl_redir_time64");
         }
     }

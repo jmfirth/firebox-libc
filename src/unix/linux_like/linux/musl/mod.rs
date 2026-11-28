@@ -885,6 +885,11 @@ extern "C" {
 mod lfs64;
 pub use self::lfs64::*;
 
+#[cfg(target_abi = "firebox")]
+mod firebox;
+#[cfg(target_abi = "firebox")]
+pub use self::firebox::*;
+
 cfg_if! {
     if #[cfg(any(
         target_arch = "x86_64",
@@ -895,7 +900,8 @@ cfg_if! {
         target_arch = "riscv64",
         target_arch = "loongarch64",
         // musl-linux ABI for wasm32 follows b64 convention
-        target_arch = "wasm32",
+        all(target_arch = "wasm32", not(target_abi = "firebox")),
+        all(target_arch = "wasm64", target_abi = "firebox"),
     ))] {
         mod b64;
         pub use self::b64::*;
@@ -905,6 +911,7 @@ cfg_if! {
         target_arch = "powerpc",
         target_arch = "hexagon",
         target_arch = "riscv32",
+        all(target_arch = "wasm32", target_abi = "firebox"),
         target_arch = "arm"
     ))] {
         mod b32;
