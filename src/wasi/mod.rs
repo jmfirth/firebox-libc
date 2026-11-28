@@ -19,6 +19,7 @@ pub type pid_t = i32;
 pub type clock_t = c_longlong;
 pub type time_t = c_longlong;
 pub type ino_t = u64;
+#[cfg(not(target_vendor = "wasmer"))]
 pub type sigset_t = c_uchar;
 pub type suseconds_t = c_longlong;
 pub type mode_t = u32;
@@ -37,6 +38,7 @@ pub type nl_item = c_int;
 )]
 pub type __wasi_rights_t = u64;
 pub type locale_t = *mut __locale_struct;
+#[cfg(not(target_vendor = "wasmer"))]
 pub type pthread_t = *mut c_void;
 pub type pthread_once_t = c_int;
 pub type pthread_key_t = c_uint;
@@ -176,6 +178,7 @@ s! {
         __reserved: Padding<[c_longlong; 3]>,
     }
 
+    // The unversioned WASIX select symbol still decodes the historical list.
     pub struct fd_set {
         __nfds: usize,
         __fds: [c_int; FD_SETSIZE as usize],
@@ -1318,14 +1321,8 @@ cfg_if! {
     }
 }
 
-// Firebox: wasm32-wasmer-wasi (target_vendor = "wasmer") provides POSIX
-// sockets via wasix-libc's cloudlibc layer. Constants and struct layouts
-// are NEITHER Linux/musl values NOR wasi-p2-spec values — they come from
-// wasix-libc's own scheme. Source of truth is the C preprocessor probe
-// against the firebox-wasix-libc sysroot. See `wasi/wasmer.rs`.
-cfg_if! {
-    if #[cfg(target_vendor = "wasmer")] {
-        mod wasmer;
-        pub use self::wasmer::*;
-    }
-}
+// WASIX exposes process, signal, and socket extensions on both pointer widths.
+#[cfg(target_vendor = "wasmer")]
+mod wasmer;
+#[cfg(target_vendor = "wasmer")]
+pub use self::wasmer::*;
