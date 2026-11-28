@@ -537,6 +537,7 @@ s! {
     #[cfg_attr(
         any(
             target_pointer_width = "32",
+            target_abi = "firebox",
             target_arch = "x86_64",
             target_arch = "powerpc64",
             target_arch = "mips64",
@@ -553,6 +554,7 @@ s! {
     #[cfg_attr(
         not(any(
             target_pointer_width = "32",
+            target_abi = "firebox",
             target_arch = "x86_64",
             target_arch = "powerpc64",
             target_arch = "mips64",
@@ -814,6 +816,7 @@ s! {
                 target_arch = "sparc",
                 target_arch = "x86_64",
                 target_arch = "x86",
+                target_abi = "firebox",
             )
         ),
         repr(align(4))
@@ -832,6 +835,7 @@ s! {
                 target_arch = "sparc",
                 target_arch = "x86_64",
                 target_arch = "x86",
+                target_abi = "firebox",
             ))
         ),
         repr(align(8))

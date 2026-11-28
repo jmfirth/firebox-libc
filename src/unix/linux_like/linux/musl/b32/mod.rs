@@ -2,7 +2,10 @@ use crate::prelude::*;
 
 pub type nlink_t = u32;
 pub type blksize_t = c_long;
+#[cfg(not(target_abi = "firebox"))]
 pub type regoff_t = c_int;
+#[cfg(target_abi = "firebox")]
+pub type regoff_t = c_long;
 
 s! {
     pub struct pthread_attr_t {
@@ -41,6 +44,9 @@ cfg_if! {
     } else if #[cfg(any(target_arch = "riscv32"))] {
         mod riscv32;
         pub use self::riscv32::*;
+    } else if #[cfg(all(target_arch = "wasm32", target_abi = "firebox"))] {
+        mod wasm32;
+        pub use self::wasm32::*;
     } else {
         // Unknown target_arch
     }

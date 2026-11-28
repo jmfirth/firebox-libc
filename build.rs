@@ -132,6 +132,7 @@ const CHECK_CFG_EXTRA: &[(&str, &[&str])] = &[
         "target_env",
         &["illumos", "wasi", "aix", "ohos", "nto71_iosock"],
     ),
+    ("target_abi", &["firebox"]),
     (
         "target_arch",
         &["loongarch64", "mips32r6", "mips64r6", "csky"],
@@ -277,7 +278,10 @@ fn main() {
         || target_arch == "hexagon"
         || target_arch == "riscv32"
         || target_env == "ohos"
-        || target_abi == "pauthtest";
+        || target_abi == "pauthtest"
+        // Firebox Linux's provider is musl 1.2 and exports the time64 ABI under the plain
+        // symbol names.
+        || target_abi == "firebox";
 
     // Single entry-point to enable `time64` on supported platforms.
     let time64 = env_flag("CARGO_CFG_LIBC_UNSTABLE_TIME64");
