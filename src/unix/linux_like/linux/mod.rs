@@ -569,6 +569,10 @@ s! {
         repr(align(8))
     )]
     pub struct pthread_mutexattr_t {
+        // The single unsigned field controls the Wasm C ABI for by-value calls.
+        #[cfg(target_abi = "firebox")]
+        __attr: c_uint,
+        #[cfg(not(target_abi = "firebox"))]
         #[doc(hidden)]
         size: [u8; crate::__SIZEOF_PTHREAD_MUTEXATTR_T],
     }
@@ -598,12 +602,18 @@ s! {
 
     #[repr(align(4))]
     pub struct pthread_condattr_t {
+        #[cfg(target_abi = "firebox")]
+        __attr: c_uint,
+        #[cfg(not(target_abi = "firebox"))]
         #[doc(hidden)]
         size: [u8; crate::__SIZEOF_PTHREAD_CONDATTR_T],
     }
 
     #[repr(align(4))]
     pub struct pthread_barrierattr_t {
+        #[cfg(target_abi = "firebox")]
+        __attr: c_uint,
+        #[cfg(not(target_abi = "firebox"))]
         #[doc(hidden)]
         size: [u8; crate::__SIZEOF_PTHREAD_BARRIERATTR_T],
     }
@@ -857,7 +867,8 @@ s! {
                 target_arch = "powerpc",
                 target_arch = "sparc",
                 target_arch = "x86_64",
-                target_arch = "x86"
+                target_arch = "x86",
+                target_abi = "firebox"
             )
         ),
         repr(align(4))
@@ -874,7 +885,8 @@ s! {
                 target_arch = "powerpc",
                 target_arch = "sparc",
                 target_arch = "x86_64",
-                target_arch = "x86"
+                target_arch = "x86",
+                target_abi = "firebox"
             ))
         ),
         repr(align(8))
@@ -896,7 +908,8 @@ s! {
                 target_arch = "powerpc",
                 target_arch = "sparc",
                 target_arch = "x86_64",
-                target_arch = "x86"
+                target_arch = "x86",
+                target_abi = "firebox"
             )
         ),
         repr(align(4))
@@ -914,7 +927,8 @@ s! {
                 target_arch = "powerpc",
                 target_arch = "sparc",
                 target_arch = "x86_64",
-                target_arch = "x86"
+                target_arch = "x86",
+                target_abi = "firebox"
             ))
         ),
         repr(align(8))
