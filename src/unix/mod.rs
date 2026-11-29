@@ -495,21 +495,6 @@ cfg_if! {
         // * L4Re
         // * ESP-IDF
         // * NuttX
-    } else if #[cfg(all(target_os = "linux", target_env = "musl", target_abi = "firebox"))] {
-        // The colon survives rustc's wasm linker frontend and selects the exact soname.
-        #[cfg_attr(
-            all(target_arch = "wasm32", not(target_feature = "crt-static")),
-            link(name = ":libc.musl-wasm32.so.1")
-        )]
-        #[cfg_attr(
-            all(target_arch = "wasm64", not(target_feature = "crt-static")),
-            link(name = ":libc.musl-wasm64.so.1")
-        )]
-        #[cfg_attr(
-            all(feature = "rustc-dep-of-std", target_feature = "crt-static"),
-            link(name = "c", kind = "static", modifiers = "-bundle")
-        )]
-        extern "C" {}
     } else if #[cfg(feature = "std")] {
         // cargo build, don't pull in anything extra as the std dep
         // already pulls in all libs.
