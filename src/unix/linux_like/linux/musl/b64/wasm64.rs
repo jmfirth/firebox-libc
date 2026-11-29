@@ -4,8 +4,6 @@ use crate::prelude::*;
 
 pub type nlink_t = c_uint;
 pub type blksize_t = c_int;
-pub type __u64 = c_ulonglong;
-pub type __s64 = c_longlong;
 
 pub const SYS_read: c_long = 63;
 pub const SYS_write: c_long = 64;
