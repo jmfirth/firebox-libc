@@ -682,6 +682,15 @@ pub const INADDR_MAX_LOCAL_GROUP: in_addr_t = 0xe00000ff;
 pub const ARPOP_REQUEST: u16 = 1;
 pub const ARPOP_REPLY: u16 = 2;
 
+// wasix-libc (musl arch/wasm32) defines clockid_t as a plain int holding the
+// raw wasi clock id, unlike wasi-libc's pointer-to-opaque-struct scheme.
+pub type clockid_t = c_int;
+
+pub const CLOCK_REALTIME: clockid_t = 0;
+pub const CLOCK_MONOTONIC: clockid_t = 1;
+pub const CLOCK_PROCESS_CPUTIME_ID: clockid_t = 2;
+pub const CLOCK_THREAD_CPUTIME_ID: clockid_t = 3;
+
 pub const POSIX_SPAWN_RESETIDS: c_int = 0x01;
 pub const POSIX_SPAWN_SETPGROUP: c_int = 0x02;
 pub const POSIX_SPAWN_SETSIGDEF: c_int = 0x04;

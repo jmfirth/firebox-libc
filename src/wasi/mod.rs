@@ -61,6 +61,7 @@ extern_ty! {
 unsafe impl Send for DIR {}
 unsafe impl Sync for DIR {}
 
+#[cfg(not(target_vendor = "wasmer"))]
 s_paren! {
     // in wasi-libc clockid_t is const struct __clockid* (where __clockid is an opaque struct),
     // but that's an implementation detail that we don't want to have to deal with
@@ -69,7 +70,9 @@ s_paren! {
     pub struct clockid_t(*const u8);
 }
 
+#[cfg(not(target_vendor = "wasmer"))]
 unsafe impl Send for clockid_t {}
+#[cfg(not(target_vendor = "wasmer"))]
 unsafe impl Sync for clockid_t {}
 
 s! {
@@ -656,8 +659,10 @@ pub const _SC_SIGSTKSZ: c_int = 250;
 pub const HOST_NAME_MAX: c_int = 255;
 
 // FIXME(msrv): `addr_of!(EXTERN_STATIC)` is now safe; remove `unsafe` when MSRV >= 1.82
+#[cfg(not(target_vendor = "wasmer"))]
 #[allow(unused_unsafe)]
 pub static CLOCK_MONOTONIC: clockid_t = unsafe { clockid_t(core::ptr::addr_of!(_CLOCK_MONOTONIC)) };
+#[cfg(not(target_vendor = "wasmer"))]
 #[allow(unused_unsafe)]
 pub static CLOCK_REALTIME: clockid_t = unsafe { clockid_t(core::ptr::addr_of!(_CLOCK_REALTIME)) };
 
@@ -886,7 +891,9 @@ extern "C" {
     pub fn asctime_r(a: *const tm, b: *mut c_char) -> *mut c_char;
     pub fn ctime_r(a: *const time_t, b: *mut c_char) -> *mut c_char;
 
+    #[cfg(not(target_vendor = "wasmer"))]
     static _CLOCK_MONOTONIC: u8;
+    #[cfg(not(target_vendor = "wasmer"))]
     static _CLOCK_REALTIME: u8;
     pub fn nanosleep(a: *const timespec, b: *mut timespec) -> c_int;
     pub fn clock_getres(a: clockid_t, b: *mut timespec) -> c_int;
