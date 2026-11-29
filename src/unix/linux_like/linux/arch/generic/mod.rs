@@ -62,7 +62,11 @@ cfg_if! {
         pub const SO_SNDTIMEO: c_int = SO_SNDTIMEO_NEW;
     } else if #[cfg(all(
         linux_time_bits64,
-        any(target_arch = "arm", target_arch = "x86"),
+        any(
+            target_arch = "arm",
+            target_arch = "x86",
+            all(target_arch = "wasm32", target_abi = "firebox")
+        ),
         any(target_env = "musl", target_env = "ohos")
     ))] {
         pub const SO_TIMESTAMP: c_int = 63;

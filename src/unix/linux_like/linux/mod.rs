@@ -828,6 +828,10 @@ s! {
         repr(align(8))
     )]
     pub struct pthread_mutexattr_t {
+        // The single unsigned field controls the Wasm C ABI for by-value calls.
+        #[cfg(target_abi = "firebox")]
+        __attr: c_uint,
+        #[cfg(not(target_abi = "firebox"))]
         #[doc(hidden)]
         size: [u8; crate::__SIZEOF_PTHREAD_MUTEXATTR_T],
     }
@@ -857,12 +861,18 @@ s! {
 
     #[repr(align(4))]
     pub struct pthread_condattr_t {
+        #[cfg(target_abi = "firebox")]
+        __attr: c_uint,
+        #[cfg(not(target_abi = "firebox"))]
         #[doc(hidden)]
         size: [u8; crate::__SIZEOF_PTHREAD_CONDATTR_T],
     }
 
     #[repr(align(4))]
     pub struct pthread_barrierattr_t {
+        #[cfg(target_abi = "firebox")]
+        __attr: c_uint,
+        #[cfg(not(target_abi = "firebox"))]
         #[doc(hidden)]
         size: [u8; crate::__SIZEOF_PTHREAD_BARRIERATTR_T],
     }
@@ -1126,7 +1136,8 @@ s! {
                 target_arch = "powerpc",
                 target_arch = "sparc",
                 target_arch = "x86_64",
-                target_arch = "x86"
+                target_arch = "x86",
+                target_abi = "firebox"
             )
         ),
         repr(align(4))
@@ -1143,7 +1154,8 @@ s! {
                 target_arch = "powerpc",
                 target_arch = "sparc",
                 target_arch = "x86_64",
-                target_arch = "x86"
+                target_arch = "x86",
+                target_abi = "firebox"
             ))
         ),
         repr(align(8))
@@ -1165,7 +1177,8 @@ s! {
                 target_arch = "powerpc",
                 target_arch = "sparc",
                 target_arch = "x86_64",
-                target_arch = "x86"
+                target_arch = "x86",
+                target_abi = "firebox"
             )
         ),
         repr(align(4))
@@ -1183,7 +1196,8 @@ s! {
                 target_arch = "powerpc",
                 target_arch = "sparc",
                 target_arch = "x86_64",
-                target_arch = "x86"
+                target_arch = "x86",
+                target_abi = "firebox"
             ))
         ),
         repr(align(8))
@@ -3674,6 +3688,7 @@ pub const KERN_PROF: c_int = 6;
 pub const KERN_NODENAME: c_int = 7;
 pub const KERN_DOMAINNAME: c_int = 8;
 pub const KERN_PANIC: c_int = 15;
+#[cfg(not(target_abi = "firebox"))] // Absent from Firebox's Linux 7.0 UAPI.
 pub const KERN_REALROOTDEV: c_int = 16;
 pub const KERN_SPARC_REBOOT: c_int = 21;
 pub const KERN_CTLALTDEL: c_int = 22;
@@ -3746,6 +3761,7 @@ pub const VM_SWAPPINESS: c_int = 19;
 pub const VM_LOWMEM_RESERVE_RATIO: c_int = 20;
 pub const VM_MIN_FREE_KBYTES: c_int = 21;
 pub const VM_MAX_MAP_COUNT: c_int = 22;
+#[cfg(not(target_abi = "firebox"))] // Absent from Firebox's Linux 7.0 UAPI.
 pub const VM_LAPTOP_MODE: c_int = 23;
 pub const VM_BLOCK_DUMP: c_int = 24;
 pub const VM_HUGETLB_GROUP: c_int = 25;

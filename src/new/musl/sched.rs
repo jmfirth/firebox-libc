@@ -12,9 +12,10 @@ cfg_if! {
                 pub sched_priority: c_int,
 
                 __reserved1: Padding<c_int>,
-                #[cfg(musl32_time64)]
+                // Firebox has time64 without musl's time32 compatibility layout.
+                #[cfg(all(musl32_time64, not(target_abi = "firebox")))]
                 __reserved2: Padding<[c_long; 4]>,
-                #[cfg(not(musl32_time64))]
+                #[cfg(not(all(musl32_time64, not(target_abi = "firebox"))))]
                 __reserved2: Padding<[__c_anon_sched_param__reserved2; 2]>,
                 __reserved3: Padding<c_int>,
             }
